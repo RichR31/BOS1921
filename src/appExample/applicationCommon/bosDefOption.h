@@ -1,0 +1,31 @@
+/*
+ * All rights reserved, (c) 2025, This software was developed and is the property of BOREAS TECHNOLOGIES INC.
+ * Any use, reproduction and modification of this source code must be in compliance with BOREAS TECHNOLOGIES INC.
+ */
+
+
+#pragma once
+
+#define BOS1921_NBR_OF_INSTANCE (2)
+#define BOS1921_BUFFER_LENGTH (256)
+
+#define EVENT_BUS_LISTENER_LENGTH (5)
+#define RAM_CTRL_STATIC_BUFFER_SIZE (16)
+
+#define SENSING_NBR_OF_CONFIG_PER_CHANNEL (6)
+#define SENSING_NBR_OF_DETECTION_CONFIG (4)
+#define NBR_SLICE_PER_FEEDBACK (3)
+
+#define BOS_FIFO_SERVICE_NB_CONTEXT (2)
+#define BOS_FIFO_SERVICE_NB_OUTPUT (2)
+
+#define SINE_BOS_STREAM_SUPPORTED
+#define CONSTANT_BOS_STREAM_SUPPORTED
+#define DATA_BUFFER_BOS_STREAM_SUPPORTED
+
+#define EVENT_TYPE_APP_LIST
+#define BOS_FIFO_SERVICE_DEFAULT_FIFO_USED_SIZE (64)
+#define BOS_FIFO_SERVICE_DEFAULT_TIMEOUT_US (10000)
+#define BOS_RAM_CACHE_ENTRY_COUNT (0)
+
+

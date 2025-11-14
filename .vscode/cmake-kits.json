@@ -1,0 +1,9 @@
+[
+    {
+        "name": "arm-none-eabi",
+        "toolchainFile": "arm_toolchain.cmake",
+        "cmakeSettings": {
+            "MCU_ARCH": "cortex-m33"
+        }
+    }
+]

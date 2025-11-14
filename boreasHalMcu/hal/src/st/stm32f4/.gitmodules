@@ -1,0 +1,3 @@
+[submodule "boreasHalMcu"]
+	path = contribs/boreasHalMcu
+	url = https://github.com/BoreasTechnologies/boreasHalMcu.git

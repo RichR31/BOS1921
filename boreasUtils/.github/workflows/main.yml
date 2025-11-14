@@ -1,0 +1,57 @@
+name: Build Boréas utils
+
+on:
+  push:
+    branches: [ master, develop ]
+  pull_request:
+    branches: [ master, develop ]
+  workflow_dispatch:
+
+
+env:
+  # Customize the CMake build type here (Release, Debug, RelWithDebInfo, etc.)
+  BUILD_TYPE: Release
+
+jobs:
+  build:
+    # The CMake configure and build commands are platform agnostic and should work equally well on Windows or Mac.
+    # You can convert this to a matrix build if you need cross-platform coverage.
+    # See: https://docs.github.com/en/free-pro-team@latest/actions/learn-github-actions/managing-complex-workflows#using-a-build-matrix
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+
+      - name: Setup git credentials
+        uses: de-vri-es/setup-git-credentials@v2.0.8
+        with:
+          credentials: ${{secrets.BUILD_GIT_TOKEN}}
+
+      - name: Fetch Tags
+        run: |
+          git fetch --prune --unshallow --tags
+
+      - name: Configure CMake
+        run: |
+          cmake -DCMAKE_BUILD_TYPE=${{env.BUILD_TYPE}} -DUNIT_TEST=ON -B ./build
+
+      - name: Build
+        working-directory: build
+        run:
+          cmake --build . -j8
+
+      - name: Test
+        working-directory: build/tests
+        run:
+          ctest --no-compress-output --verbose
+
+      - name: Notify build failure
+        if: failure() && !contains(github.head_ref, 'feature')
+        uses: jdcargile/ms-teams-notification@v1.3
+        with:
+          github-token: ${{ github.token }} # this will use the runner's token.
+          ms-teams-webhook-uri: ${{ secrets.SOFTWARE_GITHUB_ACTIONS_TEAMS_WEBHOOK }}
+          notification-summary: Build status ${{job.status}}
+          notification-color: ce0000
+          timezone: America/Montreal

@@ -1,0 +1,2 @@
+target_include_directories(STM32_COMMON INTERFACE include)
+target_compile_definitions(STM32_COMMON INTERFACE USE_HAL_DRIVER)

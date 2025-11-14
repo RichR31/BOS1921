@@ -1,0 +1,10 @@
+{
+    "cmake.generator": "MinGW Makefiles",
+    "cmake.configureSettings": {
+        "CMAKE_MAKE_PROGRAM": "${workspaceFolder}/tool/Toolchain/gnuWin32Make/bin/make.exe"
+    },
+    "cmake.environment": 
+    {
+        "OPEN_OCD":"${workspaceFolder}/tool/Toolchain/xpack-openocd-0.11.0-4"
+    }
+}

@@ -1,0 +1,4 @@
+file(GLOB_RECURSE PCB_STM_COMMON_SOURCES src/*.c)
+add_library(PCB_STM_COMMON INTERFACE)
+target_include_directories(PCB_STM_COMMON INTERFACE include)
+target_sources(PCB_STM_COMMON INTERFACE ${PCB_STM_COMMON_SOURCES})
